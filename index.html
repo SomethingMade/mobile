@@ -795,29 +795,38 @@ footer{color:var(--faint)}
 }
 
 /* =====================================================================
-   SIGN-IN SCREEN — full-screen welcome (shown whenever nobody is signed in)
+   SIGN-IN SCREEN — full-screen welcome, shown whenever nobody is signed in.
+   Brand: dark rounded mark with the emerald slash. One moment of motion:
+   the tagline types itself out once.
    ===================================================================== */
-#gate{padding:0;align-items:stretch;background:#fcfcfc;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:70}
-#gate .box{position:relative;overflow:hidden;max-width:none;width:100%;height:100%;border-radius:0;box-shadow:none;background:
-  radial-gradient(circle at 1px 1px,rgba(0,0,0,.05) 1px,transparent 1.5px) 0 0/28px 28px,#fcfcfc;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#gate .box::before{display:none}
-#gate .box::after{content:"";position:absolute;left:-10%;right:-10%;top:calc(50% - 6px);height:230px;pointer-events:none;
-  background:linear-gradient(rgba(0,0,0,.09) 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/34px 100%;
-  transform:perspective(260px) rotateX(58deg);transform-origin:top center;-webkit-mask-image:linear-gradient(#000 0%,transparent 85%);mask-image:linear-gradient(#000 0%,transparent 85%)}
-.gt-glow{position:absolute;left:0;right:0;top:calc(50% - 90px);height:110px;pointer-events:none;background:radial-gradient(60% 100% at 50% 100%,rgba(0,0,0,.10),transparent 70%)}
-.gt-word{position:relative;z-index:1;margin:0;font-size:clamp(52px,15vw,84px);line-height:1;font-weight:600;letter-spacing:-.045em;color:#0a0a0a}
-.gt-tag{position:relative;z-index:1;margin:clamp(70px,13vh,110px) 0 0;font:400 clamp(15px,4.4vw,19px)/1.4 var(--mono);color:#111}
-.gt-tag::after{content:"_";animation:gtc 1s steps(1) infinite}
-@keyframes gtc{50%{opacity:0}}
-.gt-actions{position:relative;z-index:1;width:min(100%,360px);margin-top:clamp(48px,10vh,84px);display:grid;gap:12px}
-#gate #gsign{width:100%;height:56px;padding:0 20px;border:0;border-radius:99px;background:#f1f3f3;color:#0a0a0a;font-size:17px;font-weight:500;gap:12px}
-#gate #gsign:hover{background:#e8ebeb}
+#gate{padding:0;align-items:stretch;background:#fafafa;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:70}
+#gate .box{position:relative;overflow:auto;max-width:none;width:100%;height:100%;border-radius:0;box-shadow:none;
+  background:radial-gradient(75% 38% at 50% 0,rgba(52,211,153,.16),transparent 70%),radial-gradient(circle at 1px 1px,rgba(18,21,28,.06) 1px,transparent 1.5px) 0 0/26px 26px,#fafafa;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#gate .box::before,#gate .box::after{display:none}
+.gt-logo{width:60px;height:60px;border-radius:18px;box-shadow:0 10px 26px -10px rgba(18,21,28,.5)}
+.gt-word{margin:22px 0 0;font-size:clamp(40px,11vw,56px);line-height:1;font-weight:700;letter-spacing:-.045em;color:#0b0d12}
+.gt-tag{margin:16px 0 0;font:400 clamp(14.5px,4vw,17px)/1.4 var(--mono);color:#3a4150;min-height:24px}
+.gt-type{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap;width:30ch;border-right:2px solid #087f5b;
+  animation:gtt 1.7s steps(30) .35s backwards,gtb .9s steps(1) 2s infinite}
+@keyframes gtt{from{width:0}}
+@keyframes gtb{50%{border-color:transparent}}
+.gt-card{width:min(100%,340px);margin-top:clamp(26px,6vh,44px);text-align:left;background:#fff;border:1px solid #e6e8ee;border-radius:18px;box-shadow:0 18px 40px -26px rgba(18,21,28,.35);overflow:hidden}
+.gt-tab{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid #eef0f4;font:500 12.5px var(--mono);color:#667085}
+.gt-card pre{margin:0;padding:14px 16px 16px;font:400 13px/1.9 var(--mono);color:#3a4150;overflow:hidden}
+.gt-card .n{display:inline-block;width:22px;color:#b4bac7;user-select:none}
+.gt-card .t{color:#d9480f;font-weight:400}.gt-card .a{color:#2563eb}.gt-card .s{color:#087f5b}
+.gt-actions{width:min(100%,340px);margin-top:clamp(24px,5vh,36px)}
+#gate #gsign{width:100%;height:56px;padding:0 20px;border:1px solid #dcdfe6;border-radius:99px;background:#fff;color:#0b0d12;font-size:16.5px;font-weight:600;gap:12px;box-shadow:0 1px 2px rgba(18,21,28,.06)}
+#gate #gsign:hover{background:#f6f7f9;border-color:#c9ceda;box-shadow:0 6px 18px -10px rgba(18,21,28,.35)}
 #gate #gsign:active{transform:scale(.98)}
 #gate #gsign .i.lg{width:22px;height:22px}
-#gate #gerr{position:relative;z-index:1;color:#b3261e;margin:14px 0 0;font-size:14px;max-width:340px;min-height:0}
+.gt-note{margin:14px 0 0;font-size:13px;color:#8a909e}
+#gate #gerr{color:#b3261e;margin:12px 0 0;font-size:14px;max-width:320px}
 #gate #gerr:empty{display:none}
-@media(prefers-reduced-motion:reduce){.gt-tag::after{animation:none}}
+@media(max-height:700px){.gt-card{display:none}}
+@media(prefers-reduced-motion:reduce){.gt-type{animation:none}}
 </style>
 </head>
 <body data-p="mid">
@@ -910,7 +919,9 @@ footer{color:var(--faint)}
   <div class="dr-foot"><div class="dr-me"><div id="slot-av"></div><div id="slot-hst"></div></div><div id="slot-sh"></div><div id="slot-plan"></div><div id="slot-up"></div></div>
 </aside>
 
-<div class="ov" id="gate"><div class="box"><div class="gt-glow"></div><h2 class="gt-word">Haba Code</h2><p class="gt-tag">Describe it. Grok builds it</p><div class="gt-actions"><button class="btn" id="gsign"><svg class="i lg" viewBox="0 0 24 24"><path fill="#4285F4" stroke="none" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" stroke="none" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.18V7.07H2.18a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" stroke="none" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.9 10.9 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>Continue with Google</button></div><p id="gerr" role="alert"></p></div></div>
+<div class="ov" id="gate"><div class="box"><svg class="gt-logo" aria-hidden="true"><use href="#logo-mark"/></svg><h2 class="gt-word">Haba Code</h2><p class="gt-tag"><span class="gt-type">Write it. Preview it. Ship it.</span></p><div class="gt-card" aria-hidden="true"><div class="gt-tab"><svg class="i sm c-html"><use href="#i-file-code"/></svg>index.html</div><pre><code><span class="n">1</span>&lt;<span class="t">h1</span>&gt;Hello, world&lt;/<span class="t">h1</span>&gt;
+<span class="n">2</span>&lt;<span class="t">button</span> <span class="a">id</span>=<span class="s">"go"</span>&gt;Tap me&lt;/<span class="t">button</span>&gt;
+<span class="n">3</span>&lt;<span class="t">script</span> <span class="a">src</span>=<span class="s">"app.js"</span>&gt;&lt;/<span class="t">script</span>&gt;</code></pre></div><div class="gt-actions"><button class="btn" id="gsign"><svg class="i lg" viewBox="0 0 24 24"><path fill="#4285F4" stroke="none" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" stroke="none" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.18V7.07H2.18a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" stroke="none" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.9 10.9 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>Continue with Google</button></div><p id="gerr" role="alert"></p><p class="gt-note">Your projects are saved to your Google account.</p></div></div>
 <div class="ov" id="pay"><div class="box"><div class="tile"><svg class="i"><use href="#i-crown"/></svg></div><h2>Go Pro</h2><p>Unlock everything in Haba Code with one secure payment through Yoco. Pick the plan that fits how you’ll use it.</p>
   <button class="plan on" data-plan="personal" type="button"><span>Personal<small>Hobby, learning and personal projects</small></span><b></b></button>
   <button class="plan" data-plan="commercial" type="button"><span>Commercial<small>Client work and products you sell</small></span><b></b></button>

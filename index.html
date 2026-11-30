@@ -48,7 +48,7 @@ select:hover{border-color:var(--line2)}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:21px;font-weight:500;color:var(--dim);background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:99px;padding:6px 15px;white-space:nowrap}
 .chip.pro{color:var(--gold);background:var(--gold-soft);border-color:#f1dc9b}
 
-/* workspace: bare file tree on the canvas, editor and Grok as two raised sheets */
+/* workspace: bare file tree on the canvas, editor and Haba AI as two raised sheets */
 main{flex:1;min-height:0;display:grid;grid-template-columns:214px minmax(0,1fr) 380px;gap:10px;padding:0 10px 6px}
 .pane{min-width:0;min-height:0;display:flex;flex-direction:column}
 #mid,#ai{background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift);overflow:hidden}
@@ -106,10 +106,10 @@ body.split #prev{display:flex;border-top:1px solid var(--line2)}
  body.split #prev{border-top:0;border-left:1px solid var(--line2)}
 }
 
-/* Grok */
+/* Haba AI */
 #log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--soft)}
 #log:empty{align-items:center;justify-content:center}
-#log:empty::before{content:"Tell Grok what to build or fix. It proposes file changes and you apply them with one click.";max-width:250px;text-align:center;color:var(--dim);font-size:13px;line-height:1.55}
+#log:empty::before{content:"Tell Haba AI what to build or fix. It proposes file changes and you apply them with one click.";max-width:250px;text-align:center;color:var(--dim);font-size:13px;line-height:1.55}
 .m{max-width:100%;white-space:pre-wrap;word-wrap:break-word}
 .m.u{background:var(--ink);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 13px;align-self:flex-end;max-width:88%}
 .m.a{background:var(--sheet);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 13px}
@@ -484,7 +484,7 @@ nav button.on .i{stroke-width:1.9}
 
 /* =====================================================================
    GEMINI-STYLE REDESIGN — flat, calm, Google-blue. Overrides the glass layer.
-   One memorable moment: the Grok sparkle gradient. Everything else stays quiet.
+   One memorable moment: the Haba AI sparkle gradient. Everything else stays quiet.
    ===================================================================== */
 :root{
   --canvas:#f0f4f9;--sheet:#fff;--soft:#f0f4f9;--hover:#e4e9f1;--line:#e3e8ef;--line2:#c7ccd4;
@@ -563,7 +563,7 @@ body.split #prev{border-top:1px solid var(--line)}
 .plog{background:#fff;border:0;box-shadow:var(--elev);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:24px}
 #plogl li{background:#fce8e6;color:#8c1d18;border-radius:12px}
 
-/* Grok panel — greeting + conversation */
+/* Haba AI panel — greeting + conversation */
 #ai .ph{border-bottom:0;height:56px;padding:0 12px 0 18px}
 .badge{width:30px;height:30px;border-radius:50%;background:var(--spark);color:#fff;border:0;box-shadow:none}
 .ttl small{font-size:12px}
@@ -571,7 +571,7 @@ body.split #prev{border-top:1px solid var(--line)}
 #log:empty{align-items:flex-start;justify-content:center;padding:0 24px}
 #log:empty::before{content:"What shall we build?";max-width:none;text-align:left;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.03em;
   background:var(--spark);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:6px}
-#log:empty::after{content:"Tell Grok what to build or fix. It proposes file changes and you apply them with one click.";display:block;max-width:300px;color:var(--dim);font-size:14px;line-height:1.55}
+#log:empty::after{content:"Tell Haba AI what to build or fix. It proposes file changes and you apply them with one click.";display:block;max-width:300px;color:var(--dim);font-size:14px;line-height:1.55}
 .m.u{background:var(--hover);color:var(--ink);border-radius:20px 20px 6px 20px;padding:10px 16px}
 .m.u code{background:rgba(31,31,31,.08)}
 .m.a{background:none;border:0;border-radius:0;padding:0 2px;line-height:1.65}
@@ -658,7 +658,7 @@ footer{color:var(--faint)}
   .t{padding:8px 16px}
   #ed textarea{padding:14px 18px}
 
-  /* Grok home */
+  /* Haba AI home */
   #log{padding:12px 20px 8px;gap:22px}
   #log:empty{justify-content:flex-start;padding:7vh 24px 0}
   #log:empty::before{content:"Hello, builder";font-size:38px;line-height:1.12;letter-spacing:-.035em;padding-bottom:2px}
@@ -717,7 +717,7 @@ footer{color:var(--faint)}
   nav button.on .i{background:none;stroke-width:2.5;fill:currentColor;fill-opacity:.12}
   nav button.on::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
 
-  /* when typing to Grok the keyboard needs the room */
+  /* when typing to Haba AI the keyboard needs the room */
   body:has(#q:focus) nav{display:none}
   body:has(#q:focus) #compose{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 }
@@ -742,7 +742,7 @@ footer{color:var(--faint)}
 }
 
 /* =====================================================================
-   MOBILE v5 — Grok-app look: off-white, monochrome, round grey buttons,
+   MOBILE v5 — Haba AI-app look: off-white, monochrome, round grey buttons,
    centred title, faint mark on an empty chat, stacked pills, card composer
    with a black Send pill.
    ===================================================================== */
@@ -827,9 +827,61 @@ footer{color:var(--faint)}
 #gate #gerr:empty{display:none}
 @media(max-height:700px){.gt-card{display:none}}
 @media(prefers-reduced-motion:reduce){.gt-type{animation:none}}
+
+/* =====================================================================
+   NO LONG-PRESS MENUS / SELECTION — except inside text inputs
+   ===================================================================== */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+input,textarea,[contenteditable=""],[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg,a{-webkit-user-drag:none}
+
+/* =====================================================================
+   LOADING — shimmer skeletons while data is fetched; checkout spinner overlay;
+   gentle entrance for the custom dialogs
+   ===================================================================== */
+:root{--shim:linear-gradient(100deg,#e8ebf0 30%,#f6f7fa 48%,#e8ebf0 66%)}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.sk{display:block;border-radius:8px;background:var(--shim) 0 0/220% 100%;animation:shim 1.35s linear infinite}
+.sk-tree,.sk-ed{display:none}
+body.is-loading .sk-tree{display:grid;gap:10px;padding:10px 12px}
+.sk-tree .sk{height:28px;border-radius:99px}
+#mid{position:relative}
+body.is-loading .sk-ed{display:block;position:absolute;inset:0;z-index:3;background:#fff;padding:12px 18px}
+.sk-tabs{display:flex;gap:8px;margin-bottom:22px}
+.sk-tabs .sk{width:104px;height:32px;border-radius:99px}
+.sk-lines{display:grid;gap:14px}
+.sk-lines .sk{height:13px;border-radius:6px}
+body.is-loading #ddname,body.is-loading #mproj:empty::before,body.is-loading #plan{color:transparent;background:var(--shim) 0 0/220% 100%;animation:shim 1.35s linear infinite;border-radius:99px}
+body.is-loading #ddname{display:inline-block;min-width:96px;height:18px}
+body.is-loading #plan{pointer-events:none;min-width:84px;border-color:transparent;text-shadow:none}
+body.is-loading #mproj:empty::before{content:"";display:block;width:92px;height:12px;margin-top:3px;border-radius:6px}
+body.is-loading #avatar{background:var(--shim) 0 0/220% 100%;animation:shim 1.35s linear infinite;pointer-events:none;border-color:transparent}
+body.is-loading #avatar>*{opacity:0}
+body.is-loading #tree~#assets #alist{opacity:.5}
+@media(prefers-reduced-motion:reduce){.sk,body.is-loading #ddname,body.is-loading #plan,body.is-loading #avatar,body.is-loading #mproj:empty::before{animation:none}}
+
+/* checkout overlay: custom spinner */
+#busy{z-index:90;align-items:center;justify-content:center;padding:24px;background:rgba(18,21,28,.45)}
+.busy-card{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(100%,300px);padding:30px 24px 26px;border-radius:28px;background:#fff;text-align:center;box-shadow:0 24px 60px -16px rgba(18,21,28,.45)}
+.busy-card b{margin-top:16px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.busy-card span{color:var(--dim);font-size:13.5px;line-height:1.45}
+.orb{position:relative;width:60px;height:60px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(11,87,208,0) 0%,var(--acc) 92%,var(--acc) 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  animation:orb .85s linear infinite}
+.orb::before{content:"";position:absolute;top:0;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--acc)}
+@keyframes orb{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orb{animation-duration:2.2s}}
+
+/* dialogs: soft entrance that answers the tap */
+@keyframes dlgpop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dlgup{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.ov.on:not(#gate):not(#busy) .box:not(.shbox){animation:dlgpop .2s cubic-bezier(.2,.9,.3,1.1)}
+@media(max-width:860px){.ov.on:not(#gate):not(#busy) .box:not(.shbox){animation:dlgup .26s cubic-bezier(.2,.9,.3,1)}}
+@media(prefers-reduced-motion:reduce){.ov.on .box{animation:none!important}}
 </style>
 </head>
-<body data-p="mid">
+<body data-p="mid" class="is-loading">
 <!-- Icon sprite: Lucide-style 24px outline icons, 1.6 stroke, round caps/joins -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -890,20 +942,20 @@ footer{color:var(--faint)}
   <button class="av" id="avatar" aria-label="Account" aria-haspopup="dialog" title="Account"></button>
 </header>
 <main>
-  <section class="pane" id="files"><div class="ph"><span class="ttl">Files</span> <button class="ib" id="nf" title="New file" aria-label="New file"><svg class="i"><use href="#i-plus"/></svg></button> <button class="ib" id="nd" title="New folder" aria-label="New folder"><svg class="i"><use href="#i-folder-plus"/></svg></button></div><div id="tree"></div>
+  <section class="pane" id="files"><div class="ph"><span class="ttl">Files</span> <button class="ib" id="nf" title="New file" aria-label="New file"><svg class="i"><use href="#i-plus"/></svg></button> <button class="ib" id="nd" title="New folder" aria-label="New folder"><svg class="i"><use href="#i-folder-plus"/></svg></button></div><div id="tree"></div><div class="sk-tree" aria-hidden="true"><i class="sk" style="width:62%"></i><i class="sk" style="width:78%"></i><i class="sk" style="width:48%"></i><i class="sk" style="width:70%"></i><i class="sk" style="width:56%"></i></div>
     <div id="assets"><div class="as-h"><span>Assets</span><button class="ib" id="upa" title="Upload images" aria-label="Upload images"><svg class="i"><use href="#i-image-plus"/></svg></button></div><div id="alist"></div><input type="file" id="afile" accept="image/*" multiple hidden></div></section>
-  <section class="pane" id="mid"><div id="tabs"></div><div id="edwrap"><div id="ed"></div></div><div id="prev"><div class="pbar"><span class="pt">Phone preview</span><button class="ib" id="plogb" title="Preview errors" aria-label="Preview errors" hidden><svg class="i"><use href="#i-alert-triangle"/></svg></button><button class="ib" id="relp" title="Release" aria-label="Release this project"><svg class="i"><use href="#i-rocket"/></svg></button><button class="ib" id="ext" title="Open in new tab" aria-label="Open preview in new tab"><svg class="i"><use href="#i-external"/></svg></button><button class="ib" id="rf" title="Refresh preview" aria-label="Refresh preview"><svg class="i"><use href="#i-refresh"/></svg></button></div><div class="stage" id="stage"><div class="phone" id="phone"><div class="screen"><span class="island"></span><iframe sandbox="allow-scripts allow-modals allow-forms" title="Preview"></iframe><span class="homebar"></span></div></div></div>
+  <section class="pane" id="mid"><div class="sk-ed" aria-hidden="true"><div class="sk-tabs"><i class="sk"></i><i class="sk"></i></div><div class="sk-lines"><i class="sk" style="width:46%"></i><i class="sk" style="width:72%"></i><i class="sk" style="width:58%"></i><i class="sk" style="width:84%"></i><i class="sk" style="width:38%"></i><i class="sk" style="width:66%"></i><i class="sk" style="width:78%"></i><i class="sk" style="width:52%"></i><i class="sk" style="width:70%"></i><i class="sk" style="width:34%"></i><i class="sk" style="width:60%"></i><i class="sk" style="width:44%"></i></div></div><div id="tabs"></div><div id="edwrap"><div id="ed"></div></div><div id="prev"><div class="pbar"><span class="pt">Phone preview</span><button class="ib" id="plogb" title="Preview errors" aria-label="Preview errors" hidden><svg class="i"><use href="#i-alert-triangle"/></svg></button><button class="ib" id="relp" title="Release" aria-label="Release this project"><svg class="i"><use href="#i-rocket"/></svg></button><button class="ib" id="ext" title="Open in new tab" aria-label="Open preview in new tab"><svg class="i"><use href="#i-external"/></svg></button><button class="ib" id="rf" title="Refresh preview" aria-label="Refresh preview"><svg class="i"><use href="#i-refresh"/></svg></button></div><div class="stage" id="stage"><div class="phone" id="phone"><div class="screen"><span class="island"></span><iframe sandbox="allow-scripts allow-modals allow-forms" title="Preview"></iframe><span class="homebar"></span></div></div></div>
     <div class="plog" id="plog" role="dialog" aria-label="Preview errors"><div class="plog-h"><b>Preview errors</b><button class="btn pri" id="plogfix" type="button"><svg class="i"><use href="#i-sparkle"/></svg>Fix with AI</button><button class="ib" id="plogx" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><ul id="plogl"></ul></div></div></section>
-  <section class="pane" id="ai"><div class="ph"><span class="ttl"><span class="badge"><svg class="i"><use href="#i-sparkle"/></svg></span><span>Grok<small>Builds and edits your files</small></span></span> <button class="ib" id="clr" title="Clear chat" aria-label="Clear chat"><svg class="i"><use href="#i-trash"/></svg></button></div><div id="log"></div>
+  <section class="pane" id="ai"><div class="ph"><span class="ttl"><span class="badge"><svg class="i"><use href="#i-sparkle"/></svg></span><span>Haba AI<small>Builds and edits your files</small></span></span> <button class="ib" id="clr" title="Clear chat" aria-label="Clear chat"><svg class="i"><use href="#i-trash"/></svg></button></div><div id="log"></div>
     <div id="sugg">
       <button data-p="Make this page fully responsive on phones and tablets."><svg class="i sm"><use href="#i-phone"/></svg>Make it responsive</button>
       <button data-p="Add a light and dark theme toggle that remembers the choice."><svg class="i sm"><use href="#i-moon"/></svg>Add dark mode</button>
       <button data-p="Find and fix any bugs in this project."><svg class="i sm"><use href="#i-bug"/></svg>Fix bugs</button>
       <button data-p="Improve the design with better spacing, type and colours."><svg class="i sm"><use href="#i-palette"/></svg>Polish the design</button>
     </div>
-    <div id="compose"><div class="cbox"><textarea id="q" placeholder="Ask anything" aria-label="Message to Grok"></textarea><button class="send" id="send" aria-label="Send" title="Send (Ctrl+Enter)"><svg class="i"><use href="#i-send"/></svg></button></div></div></section>
+    <div id="compose"><div class="cbox"><textarea id="q" placeholder="Ask anything" aria-label="Message to Haba AI"></textarea><button class="send" id="send" aria-label="Send" title="Send (Ctrl+Enter)"><svg class="i"><use href="#i-send"/></svg></button></div></div></section>
 </main>
-<footer><span class="st" id="st" data-s="idle"><i></i><span id="stt">Ready</span></span><span id="lang">HTML</span><span class="sp"></span><span>Ctrl + Enter sends to Grok</span></footer>
+<footer><span class="st" id="st" data-s="idle"><i></i><span id="stt">Ready</span></span><span id="lang">HTML</span><span class="sp"></span><span>Ctrl + Enter sends to Haba AI</span></footer>
 <nav>
   <button data-g="files"><svg class="i"><use href="#i-folder"/></svg><span>Files</span></button>
   <button data-g="mid" class="on"><svg class="i"><use href="#i-code"/></svg><span>Code</span></button>
@@ -926,7 +978,7 @@ footer{color:var(--faint)}
   <button class="plan on" data-plan="personal" type="button"><span>Personal<small>Hobby, learning and personal projects</small></span><b></b></button>
   <button class="plan" data-plan="commercial" type="button"><span>Commercial<small>Client work and products you sell</small></span><b></b></button>
   <ul class="perks">
-    <li><svg class="i"><use href="#i-sparkle"/></svg>Unlimited Grok AI edits</li>
+    <li><svg class="i"><use href="#i-sparkle"/></svg>Unlimited Haba AI AI edits</li>
     <li><svg class="i"><use href="#i-folder-plus"/></svg>Unlimited projects</li>
     <li><svg class="i"><use href="#i-image-plus"/></svg>Unlimited image uploads</li>
     <li><svg class="i"><use href="#i-crown"/></svg>Permanent, no subscription</li>
@@ -970,6 +1022,7 @@ footer{color:var(--faint)}
 </div></div>
 <div class="ov" id="dlg"><div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="tile acc" id="dlgicon"></div><h2 id="dlgt"></h2><p id="dlgm"></p><input id="dlgi" type="text" autocomplete="off" spellcheck="false"><div class="row"><button class="btn" id="dlgc">Cancel</button><button class="btn pri" id="dlgo">OK</button></div></div></div>
 
+<div class="ov" id="busy" role="alertdialog" aria-modal="true" aria-live="assertive" aria-label="Opening secure checkout"><div class="busy-card"><div class="orb" aria-hidden="true"></div><b>Opening secure checkout</b><span>Connecting to Yoco. This only takes a moment.</span></div></div>
 <div class="ov" id="sho"><div class="box shbox" role="dialog" aria-modal="true" aria-label="Haba Shell">
   <div class="sh-h"><b>Haba Shell</b><small id="shproj"></small><button class="btn" id="shcs" type="button">Cloud Shell</button><button class="ib" id="shx" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div id="shout" role="log" aria-live="polite"></div>
@@ -986,7 +1039,7 @@ import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL, listAll,
 // Same Firebase project as Haba. Sessions are per origin, so this subdomain has its own Google sign-in.
 const app = initializeApp({apiKey:"AIzaSyBQSPwpVbGrdCuOoyitAeWQHIeipj2MgIY",authDomain:"newstart-64c43.firebaseapp.com",databaseURL:"https://newstart-64c43-default-rtdb.firebaseio.com",projectId:"newstart-64c43",storageBucket:"newstart-64c43.firebasestorage.app",messagingSenderId:"941619830061",appId:"1:941619830061:web:de9e0f791eb8f6eacf87a4"});
 const auth = getAuth(app), db = getDatabase(app), fns = getFunctions(app), storage = getStorage(app);
-const ideChat = httpsCallable(fns,'habaIdeChat',{timeout:120000});   // xAI Grok, IDE system prompt + daily quota (functions/habaIde.js)
+const ideChat = httpsCallable(fns,'habaIdeChat',{timeout:120000});   // Haba AI backend, IDE system prompt + daily quota (functions/habaIde.js)
 const habaChat = httpsCallable(fns,'habaAIChat',{timeout:120000});   // existing Haba function, used only if habaIdeChat isn't deployed yet
 const checkout = httpsCallable(fns,'createIdeProCheckout');   // Haba Code Pro has its own Yoco checkout + price (functions/yocoAdCredit.js)
 const IDE_PLANS = {personal:{price:'R79'},commercial:{price:'R149'}};   // display only; the real prices live in IDE_PLANS in functions/yocoAdCredit.js, keep them in sync
@@ -995,8 +1048,8 @@ const FREE_AI_PER_DAY = 10, FREE_PROJECTS = 2, FREE_ASSETS = 10, MAX_ASSET_MB = 
 const INSTR = 'You are Haba Code, an expert coding assistant inside a browser IDE for plain HTML, CSS and JavaScript projects. To create or change a file, output its COMPLETE new content as <file path="name.ext">...</file> with no markdown fence inside the tags. Only include files that change. Keep explanations short and outside the tags.';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STARTER = {"index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#087f5b\">\n  <title>My app</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <!-- Icon sprite: define each icon once, reuse with <use href=\"#id\"> -->\n  <svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\">\n    <symbol id=\"i-home\" viewBox=\"0 0 24 24\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></symbol>\n    <symbol id=\"i-compass\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/></symbol>\n    <symbol id=\"i-user\" viewBox=\"0 0 24 24\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></symbol>\n    <symbol id=\"i-zap\" viewBox=\"0 0 24 24\"><path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/></symbol>\n  </svg>\n\n  <header class=\"top\"><h1>My app</h1></header>\n  <main class=\"page\">\n    <section class=\"card\">\n      <h2>Hello from Haba Code</h2>\n      <p>Built mobile-first, so it fits any phone screen.</p>\n      <p class=\"pill\" id=\"fb\">Checking backend…</p>\n      <button class=\"btn\" id=\"b\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-zap\"/></svg>Tap me · <span id=\"n\">0</span></button>\n    </section>\n  </main>\n  <nav class=\"tabs\">\n    <a class=\"on\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-home\"/></svg>Home</a>\n    <a><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-compass\"/></svg>Explore</a>\n    <a><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-user\"/></svg>Profile</a>\n  </nav>\n  <script src=\"https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js\"><\/script>\n  <script src=\"https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js\"><\/script>\n  <script src=\"firebase-config.js\"><\/script>\n  <script src=\"script.js\"><\/script>\n</body>\n</html>", "style.css": "*{box-sizing:border-box;margin:0}\n:root{--acc:#087f5b;--bg:#f4f6f8;--ink:#12151c;--dim:#667085;--line:#e0e4ec}\nhtml,body{height:100%}\nbody{font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;background:var(--bg);color:var(--ink);\n  display:flex;flex-direction:column;min-height:100dvh;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}\n/* icons: stroke follows the text colour, size set here */\n.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}\n.top{padding:calc(14px + env(safe-area-inset-top)) 20px 14px;background:var(--acc);color:#fff}\n.top h1{font-size:20px;letter-spacing:-.02em}\n.page{flex:1;overflow:auto;padding:20px;display:grid;gap:16px;align-content:start}\n.card{background:#fff;border-radius:20px;padding:20px;display:grid;gap:10px;box-shadow:0 8px 24px -12px rgba(0,0,0,.25)}\n.card p{color:var(--dim)}\n.pill{justify-self:start;padding:6px 12px;border-radius:99px;background:#eef1f5;color:var(--dim);font-size:13px;font-weight:500}\n.pill.ok{background:#e1f5ec;color:var(--acc)}\n.btn{min-height:48px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}\n.btn:active{transform:scale(.97)}\n.tabs{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}\n.tabs a{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--dim);font-size:12px;font-weight:500}\n.tabs a.on{color:var(--acc)}\n/* app version (phone/tablet): no visible scrollbars, scrolling still works. Desktop keeps them. */\n@media(max-width:899px){*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}}\n/* desktop: sidebar nav + wide, multi-column content instead of a phone-sized column */\n@media(min-width:900px){\n  body{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr}\n  .tabs{grid-column:1;grid-row:1/3;flex-direction:column;justify-content:flex-start;gap:4px;padding:24px 12px;border-top:0;border-right:1px solid var(--line)}\n  .tabs a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px}\n  .tabs a.on{background:#e1f5ec}\n  .top{grid-column:2;grid-row:1;padding:20px 40px}\n  .page{grid-column:2;grid-row:2;padding:40px;width:100%;max-width:1200px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}\n}", "script.js": "let n=0;\ndocument.getElementById(\"b\").onclick=()=>{ document.getElementById(\"n\").textContent=++n; };\ndocument.querySelectorAll(\".tabs a\").forEach(a=>a.onclick=()=>{\n  document.querySelectorAll(\".tabs a\").forEach(x=>x.classList.remove(\"on\")); a.classList.add(\"on\");\n});\n\n// Firebase is the default backend. firebase-config.js is managed by Haba Code from Settings > Firebase backend.\nconst fb=document.getElementById(\"fb\");\nif(window.FIREBASE_CONFIG){\n  firebase.initializeApp(window.FIREBASE_CONFIG);\n  fb.textContent=\"Firebase connected · \"+window.FIREBASE_CONFIG.projectId; fb.className=\"pill ok\";\n}else{\n  fb.textContent=\"Add your Firebase config in Settings to connect a backend\";\n}"};
-// Responsive (phone + desktop) and icon rules sent with every Grok request so new code is optimised for both by default.
-const MOBILE_RULES = 'Design rules (always follow unless the user asks otherwise): every page or app must be fully optimised for BOTH phones and desktop computers, equally, from the very first version, using one responsive codebase. Phone (about 390x844): no horizontal scrolling, an app-like layout with a header, scrolling content and a bottom tab bar, scrollbars hidden by default on the phone/app layout (in the stylesheet add @media(max-width:899px){*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}} while keeping scrolling working, and leave scrollbars visible on desktop), touch targets at least 44px tall, form inputs at least 16px font size, and env(safe-area-inset-top/bottom) padding on sticky headers and bottom bars. Tablet (about 768px): use the extra room with two-column grids. Desktop (about 900px and wider): use the full browser width, with containers up to roughly 1200px, multi-column grids, hover states, and a sidebar or top navigation instead of the bottom tab bar; never leave a narrow phone-sized column centred on a big screen. Technical basics: <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">, box-sizing:border-box, min-height:100dvh instead of 100vh, fluid sizing (flex, grid, %, rem, clamp) with no fixed pixel widths, images and video with max-width:100%, and a system font stack. Check the layout mentally at 390px, 768px and 1280px before answering. Keep the page working when opened inside a phone-sized iframe. Backend: use Firebase by default for anything that needs accounts, data or file storage (Authentication, Realtime Database, Storage), loading the Firebase v10 compat SDK with script tags from https://www.gstatic.com/firebasejs/10.8.1/ (firebase-app-compat.js plus only the products needed). The IDE keeps a managed file firebase-config.js that sets window.FIREBASE_CONFIG, so include <script src=\"firebase-config.js\"><\/script> before your own script, call firebase.initializeApp(window.FIREBASE_CONFIG) once, and never write, ask for or hardcode API keys or config values and never edit firebase-config.js. If window.FIREBASE_CONFIG may be empty, show a short Connect Firebase in Settings message instead of crashing. The live preview runs in a sandboxed frame: use email/password or anonymous sign-in (Google popup and redirect sign-in only work after the user deploys to an authorised domain), do not rely on cookies or IndexedDB, and show every failure in the UI as well as with console.error, because the IDE collects those errors and lets the user send them back to you. Build complete working features end to end (forms, lists, live updates with onValue, loading, empty and error states) rather than placeholders. Put the database and storage rules the app needs in a project file named firebase-rules.json (keys database and storage) and tell the user to publish them in the Firebase console. Write code that works with least-privilege database and storage rules (signed-in users, their own data only), and tell the user which rules the app needs. Icons: never use emoji characters as icons, bullets or decoration unless the user explicitly asks for emojis. Use professional inline SVG icons instead, in the Lucide/Feather outline style: viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 1.75, stroke-linecap and stroke-linejoin round, sized with CSS (20 to 24px) and coloured through currentColor so they follow the text colour. Define each icon once in a hidden <svg> sprite of <symbol> elements and reuse it with <use href="#id">. Use accurate path data from a real icon set, never crude hand-drawn shapes. Mark decorative icons aria-hidden="true" and give icon-only buttons an aria-label. Do not use icon fonts or external icon CDNs.';
+// Responsive (phone + desktop) and icon rules sent with every Haba AI request so new code is optimised for both by default.
+const MOBILE_RULES = 'Identity: you are Haba AI, the assistant built into Haba Code. Never call yourself Grok, xAI or any other model or company name; if asked who or what you are, say you are Haba AI. Design rules (always follow unless the user asks otherwise): every page or app must be fully optimised for BOTH phones and desktop computers, equally, from the very first version, using one responsive codebase. Phone (about 390x844): no horizontal scrolling, an app-like layout with a header, scrolling content and a bottom tab bar, scrollbars hidden by default on the phone/app layout (in the stylesheet add @media(max-width:899px){*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}} while keeping scrolling working, and leave scrollbars visible on desktop), touch targets at least 44px tall, form inputs at least 16px font size, and env(safe-area-inset-top/bottom) padding on sticky headers and bottom bars. Tablet (about 768px): use the extra room with two-column grids. Desktop (about 900px and wider): use the full browser width, with containers up to roughly 1200px, multi-column grids, hover states, and a sidebar or top navigation instead of the bottom tab bar; never leave a narrow phone-sized column centred on a big screen. Technical basics: <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">, box-sizing:border-box, min-height:100dvh instead of 100vh, fluid sizing (flex, grid, %, rem, clamp) with no fixed pixel widths, images and video with max-width:100%, and a system font stack. Check the layout mentally at 390px, 768px and 1280px before answering. Keep the page working when opened inside a phone-sized iframe. Backend: use Firebase by default for anything that needs accounts, data or file storage (Authentication, Realtime Database, Storage), loading the Firebase v10 compat SDK with script tags from https://www.gstatic.com/firebasejs/10.8.1/ (firebase-app-compat.js plus only the products needed). The IDE keeps a managed file firebase-config.js that sets window.FIREBASE_CONFIG, so include <script src=\"firebase-config.js\"><\/script> before your own script, call firebase.initializeApp(window.FIREBASE_CONFIG) once, and never write, ask for or hardcode API keys or config values and never edit firebase-config.js. If window.FIREBASE_CONFIG may be empty, show a short Connect Firebase in Settings message instead of crashing. The live preview runs in a sandboxed frame: use email/password or anonymous sign-in (Google popup and redirect sign-in only work after the user deploys to an authorised domain), do not rely on cookies or IndexedDB, and show every failure in the UI as well as with console.error, because the IDE collects those errors and lets the user send them back to you. Build complete working features end to end (forms, lists, live updates with onValue, loading, empty and error states) rather than placeholders. Put the database and storage rules the app needs in a project file named firebase-rules.json (keys database and storage) and tell the user to publish them in the Firebase console. Write code that works with least-privilege database and storage rules (signed-in users, their own data only), and tell the user which rules the app needs. Icons: never use emoji characters as icons, bullets or decoration unless the user explicitly asks for emojis. Use professional inline SVG icons instead, in the Lucide/Feather outline style: viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 1.75, stroke-linecap and stroke-linejoin round, sized with CSS (20 to 24px) and coloured through currentColor so they follow the text colour. Define each icon once in a hidden <svg> sprite of <symbol> elements and reuse it with <use href="#id">. Use accurate path data from a real icon set, never crude hand-drawn shapes. Mark decorative icons aria-hidden="true" and give icon-only buttons an aria-label. Do not use icon fonts or external icon CDNs.';
 
 
 const IC=(n,c='')=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
@@ -1386,7 +1439,7 @@ async function send(){
   }catch(err){ wait.remove(); console.error(err); const c=String(err.code||'');
     if(c.includes('resource-exhausted')){ addMsg('a','You have used today’s free AI requests. Go Pro for unlimited requests.'); showPay(); }
     else if(c.includes('unauthenticated')){ $('#gate').classList.add('on'); }
-    else addMsg('a','Couldn’t reach Grok. Check your connection and send again.'); history.pop(); }
+    else addMsg('a','Couldn’t reach Haba AI. Check your connection and send again.'); history.pop(); }
   busy=false; $('#send').disabled=false;
 }
 $('#gsign').onclick=async()=>{ try{ await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ console.error(e); $('#gerr').textContent='Sign-in failed. Check that this domain is an authorized domain in Firebase Auth.'; } };
@@ -1584,13 +1637,14 @@ function paintPlans(){ document.querySelectorAll('.plan[data-plan]').forEach(b=>
 document.querySelectorAll('.plan[data-plan]').forEach(b=>b.onclick=()=>{ idePlan=b.dataset.plan; paintPlans(); });
 function showPay(){ paintPlans(); $('#pay').classList.add('on'); }
 $('#up').onclick=()=>{ closeDrawer(); showPay(); }; $('#paycancel').onclick=()=>$('#pay').classList.remove('on');
-$('#paybuy').onclick=async()=>{ const b=$('#paybuy'), label=b.innerHTML; b.disabled=true; b.textContent='Opening secure checkout…';
+$('#paybuy').onclick=async()=>{ const b=$('#paybuy'), label=b.innerHTML; b.disabled=true; b.textContent='Opening secure checkout…'; $('#busy').classList.add('on');
   try{ const res=await checkout({planId:idePlan}); const url=res&&res.data&&res.data.url; if(typeof url!=='string'||url.indexOf('https://')!==0) throw new Error('No checkout URL'); location.href=url; }
-  catch(err){ console.error(err); b.disabled=false; b.innerHTML=label; const c=String(err&&err.code||'');
+  catch(err){ console.error(err); $('#busy').classList.remove('on'); b.disabled=false; b.innerHTML=label; const c=String(err&&err.code||'');
     if(c.includes('failed-precondition')){ uiAlert({title:'Pro isn’t available yet',msg:'Pricing for Haba Code Pro hasn’t been set up. Please try again later.',icon:'info',tone:'bad'}); return; }
     if(c.includes('already-exists')){ $('#pay').classList.remove('on'); uiAlert({title:'Pro is already active',msg:'Pro is active on your account. If it doesn’t show yet, refresh the page.',icon:'check'}); }
     else if(c.includes('unauthenticated')){ $('#pay').classList.remove('on'); $('#gate').classList.add('on'); }
     else uiAlert({title:'Payment didn’t start',msg:'We couldn’t open secure checkout. Please try again.',icon:'info',tone:'bad'}); } };
+window.addEventListener('pageshow',e=>{ if(e.persisted){ $('#busy').classList.remove('on'); $('#paybuy').disabled=false; paintPlans(); } });
 (function(){ const q=new URLSearchParams(location.search), r=q.get('verified')||q.get('ide'); if(!r)return; history.replaceState(null,'',location.pathname);
   setTimeout(()=>uiAlert(r==='success'?{title:'Payment received',msg:'Pro unlocks as soon as Yoco confirms the payment, usually within a minute.',icon:'check'}:r==='cancelled'?{title:'Payment cancelled',msg:'No money was taken.',icon:'info'}:{title:'Payment didn’t go through',msg:'Please try again.',icon:'info',tone:'bad'}),800); })();
 function paintPlan(){ setTimeout(()=>typeof paintProfile==='function'&&paintProfile(),0); const c=$('#plan'); if(!uid){c.textContent='Signed out';c.className='chip';return;}
@@ -1678,14 +1732,19 @@ const day=()=>new Date().toISOString().slice(0,10).replace(/-/g,'');
 let unsubs=[];
 onAuthStateChanged(auth,async u=>{
   unsubs.forEach(f=>f()); unsubs=[]; paintProfile();
-  if(!u){ uid=null; fbCfg=null; fbStatus=[]; paintFb(); verified=false; usedToday=0; dirty.clear(); projects={}; pid=null; files={}; tabs=[]; active=null; history=[]; loading=true; ed.set(''); loading=false;
+  if(!u){ document.body.classList.remove('is-loading'); uid=null; fbCfg=null; fbStatus=[]; paintFb(); verified=false; usedToday=0; dirty.clear(); projects={}; pid=null; files={}; tabs=[]; active=null; history=[]; loading=true; ed.set(''); loading=false;
     $('#log').innerHTML=''; fillSelect(); render(); assets=[]; renderAssets(); $('#prev iframe').srcdoc=''; closeProfile(); $('#gate').classList.add('on'); paintPlan(); return; }
-  uid=u.uid; $('#gerr').textContent=''; $('#gate').classList.remove('on');
+  document.body.classList.add('is-loading'); uid=u.uid; $('#gerr').textContent=''; $('#gate').classList.remove('on');
   const vf={}; for(const k of ['ideProAt','paidVerifiedAt','isBusinessAccount']) unsubs.push(onValue(ref(db,`users/${uid}/${k}`),s=>{ vf[k]=!!s.val(); verified=Object.values(vf).some(Boolean); paintPlan(); }));
   unsubs.push(onValue(ref(db,`ide_usage/${uid}/${day()}`),s=>{ usedToday=s.val()||0; paintPlan(); }));
   await loadFbCfg();
   try{ await loadProjects(); }catch(e){ console.error(e); switchTo((projects.local={name:'Local project',files:JSON.stringify(STARTER)},'local')); }
+  document.body.classList.remove('is-loading');
 });
 </script>
+<script>(function(){var ok=function(t){return t&&t.closest&&t.closest('input,textarea,[contenteditable=""],[contenteditable="true"]');};
+document.addEventListener("contextmenu",function(e){if(!ok(e.target))e.preventDefault();},true);
+document.addEventListener("dragstart",function(e){if(!ok(e.target))e.preventDefault();},true);
+setTimeout(function(){document.body.classList.remove("is-loading");},15000);})();</script>
 </body>
 </html>

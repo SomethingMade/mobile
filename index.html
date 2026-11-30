@@ -580,7 +580,9 @@ body.split #prev{border-top:1px solid var(--line)}
 .card{background:var(--soft);border:0;box-shadow:none;border-radius:16px;padding:8px 8px 8px 14px;font-family:var(--ui)}
 .add{color:#1e8e3e}.del{color:#b3261e}
 .dots span{background:#4285f4}.dots span:nth-child(2){background:#9b72cb}.dots span:nth-child(3){background:#d96570}
-#sugg{background:#fff;padding:0 18px 6px;gap:8px;flex-wrap:wrap;overflow:visible}
+#sugg{background:#fff;padding:0 18px 10px;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#sugg::-webkit-scrollbar{display:none}
+#sugg button{flex:none;white-space:nowrap}
 #sugg button{background:var(--soft);border:0;border-radius:16px;box-shadow:none;padding:9px 14px;font-size:13.5px;font-weight:500;color:var(--tx);-webkit-backdrop-filter:none;backdrop-filter:none}
 #sugg button:hover{background:var(--hover);border:0;color:var(--tx);transform:none}
 #sugg button .i{color:#7b4fc0}
@@ -760,15 +762,13 @@ footer{color:var(--faint)}
 
   /* empty chat: faint mark in the middle */
   #log:empty{align-items:center;justify-content:center;padding:0}
-  #log:empty::before{content:"";display:block;width:124px;height:124px;padding:0;font-size:0;color:transparent;-webkit-text-fill-color:initial;
-    -webkit-background-clip:border-box;background-clip:border-box;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='54' cy='50' r='25' fill='none' stroke='%23e6e6e6' stroke-width='11'/%3E%3Cpath d='M6 96 62 40l20-30-8 38z' fill='%23e6e6e6'/%3E%3C/svg%3E") center/contain no-repeat}
+  #log:empty::before{content:"Ask Haba AI to build or fix anything.";display:block;width:auto;max-width:240px;height:auto;padding:0;font-size:15px;line-height:1.5;text-align:center;font-weight:400;letter-spacing:0;color:#a0a0a0;-webkit-text-fill-color:#a0a0a0;background:none;-webkit-background-clip:border-box;background-clip:border-box}
   #log:empty::after{content:none}
 
   /* suggestions: stacked, left-aligned pills; first one tinted */
-  #sugg{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;overflow:visible;gap:10px;padding:0 14px 12px}
-  #sugg button{font-size:17px;font-weight:400;padding:13px 20px;gap:10px;background:#f0f0f0;border:0;color:#3a3a3a;border-radius:99px}
-  #sugg button .i{width:20px;height:20px;color:#8a8a8a}
+  #sugg{flex-direction:row;align-items:center;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;padding:2px 14px 12px;scroll-snap-type:x proximity;scroll-padding:0 14px}
+  #sugg button{flex:none;white-space:nowrap;scroll-snap-align:start;font-size:15.5px;font-weight:500;padding:0 18px;height:44px;gap:8px;background:#f0f0f0;border:0;color:#3a3a3a;border-radius:99px}
+  #sugg button .i{width:18px;height:18px;color:#8a8a8a}
   #sugg button:first-child{background:#dff3ff;color:#0a73c0}
   #sugg button:first-child .i{color:#0a73c0}
   #sugg button:active{background:#e4e4e4}

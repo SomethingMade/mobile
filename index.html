@@ -879,6 +879,25 @@ body.is-loading #tree~#assets #alist{opacity:.5}
 .ov.on:not(#gate):not(#busy) .box:not(.shbox){animation:dlgpop .2s cubic-bezier(.2,.9,.3,1.1)}
 @media(max-width:860px){.ov.on:not(#gate):not(#busy) .box:not(.shbox){animation:dlgup .26s cubic-bezier(.2,.9,.3,1)}}
 @media(prefers-reduced-motion:reduce){.ov.on .box{animation:none!important}}
+
+/* =====================================================================
+   HABA AI → SHELL (Pro): command card in the chat
+   ===================================================================== */
+.tcard{border-radius:16px;background:#0f1218;color:#d7dde8;overflow:hidden;border:1px solid #1d2330;text-align:left}
+.tc-h{display:flex;align-items:center;gap:8px;padding:10px 14px;font:600 12.5px var(--ui);color:#a3adbf;border-bottom:1px solid #1d2330}
+.tc-h .i{width:15px;height:15px;color:#34d399}
+.tc-pro{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:linear-gradient(100deg,#f7d57c,#e0a526);color:#4a3200}
+.tc-c{margin:0;padding:12px 14px 4px;font:400 13px/1.75 var(--mono);color:#fff;white-space:pre-wrap;word-break:break-all}
+.tc-c span{display:block}
+.tc-c span::before{content:"$ ";color:#34d399}
+.tc-f{display:flex;align-items:center;gap:12px;padding:10px 12px 12px}
+.tc-run{min-height:40px;padding:0 18px;border:0;border-radius:99px;background:#34d399;color:#06281c;font:600 14px var(--ui);cursor:pointer;transition:filter .15s,transform .1s}
+.tc-run:hover{filter:brightness(1.08)}
+.tc-run:active{transform:scale(.97)}
+.tc-run:disabled{opacity:.7;cursor:default}
+.tc-run.run{position:relative;padding-left:40px}
+.tc-run.run::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:2px solid rgba(6,40,28,.25);border-top-color:#06281c;animation:orb .7s linear infinite}
+.tc-s{font-size:12.5px;color:#8a94a6}
 </style>
 </head>
 <body data-p="mid" class="is-loading">
@@ -1331,7 +1350,8 @@ function mdLite(t){ return esc(t).replace(/```[\w-]*\n?([\s\S]*?)```/g,'<pre>$1<
 const lineSet=s=>{const m=new Map();for(const l of s.split('\n'))m.set(l,(m.get(l)||0)+1);return m};
 function stat(a,b){ const A=lineSet(a),B=lineSet(b);let add=0,del=0;for(const[k,v]of B)add+=Math.max(0,v-(A.get(k)||0));for(const[k,v]of A)del+=Math.max(0,v-(B.get(k)||0));return{add,del}; }
 function addMsg(cls,html){ const d=document.createElement('div'); d.className='m '+cls; d.innerHTML=html; $('#log').appendChild(d); $('#log').scrollTop=1e9; return d; }
-function renderReply(text){
+function renderReply(text){ const cmds=[]; text=text.replace(/<shell>([\s\S]*?)<\/shell>/gi,(m,b)=>{ b.split('\n').map(l=>l.replace(/^\s*\$\s*/,'').trim()).filter(Boolean).forEach(l=>cmds.push(l)); return ''; }); renderReply0(text); if(cmds.length) shellCard(cmds); }
+function renderReply0(text){
   const edits=[]; const prose=text.replace(/<file\s+path=["']([^"']+)["']\s*>\n?([\s\S]*?)<\/file>/g,(m,p,c)=>{edits.push({p:p.trim(),c:c.replace(/\n$/,'')});return '';}).trim();
   if(prose) addMsg('a',mdLite(prose));
   if(!edits.length) return;
@@ -1426,7 +1446,7 @@ $('#fbremove').onclick=async()=>{ if(!uid||!await uiConfirm({title:'Remove Fireb
 function context(){ let all=Object.entries(files).filter(([p])=>p!==FB_FILE&&!p.endsWith('/.keep')).map(([p,c])=>`<file path="${p}">\n${c}\n</file>`).join('\n'); if(all.length>60000) all=`<file path="${active}">\n${files[active]||''}\n</file>`;
   const al=assets.length?`\n\nUploaded image assets (use these exact URLs in code, never invent image URLs):\n${assets.map(a=>`${a.name}: ${a.url}`).join('\n')}`:'';
   const fbn=fbCfg?`Firebase backend: the user saved a config (project ${fbCfg.projectId}; Realtime Database ${fbCfg.databaseURL?'configured':'NOT configured, databaseURL missing'}; Storage ${fbCfg.storageBucket?'configured':'not configured'}). It is available as window.FIREBASE_CONFIG through firebase-config.js, which is hidden from you.${fbStatus.length?' Live check of their project: '+fbStatus.map(([k,t])=>k.toUpperCase()+': '+t).join(' ')+' If the database or storage rules require sign-in, sign the user in (email/password or anonymous) before reading or writing.':''}`:'Firebase backend: the user has not saved a Firebase config yet. Still write the code against window.FIREBASE_CONFIG and tell them to add their config in Settings > Firebase backend.';
-  return `Project files:\n${all}${al}\n\n${fbn}\n\nCurrently open: ${active||'none'}\n\n${MOBILE_RULES}`; }
+  return `Project files:\n${all}${al}\n\n${fbn}\n\nCurrently open: ${active||'none'}\n\n${shellCtx()}\n\n${MOBILE_RULES}`; }
 async function send(){
   const q=$('#q').value.trim(); if(!q||busy)return; if(!uid) return $('#gate').classList.add('on');
   busy=true; $('#send').disabled=true; $('#q').value=''; addMsg('u',esc(q)); const wait=addMsg('a','<span class="dots"><span></span><span></span><span></span></span>');
@@ -1627,6 +1647,44 @@ function openShell(){ if(!uid||!auth.currentUser){ $('#gerr').textContent='Sign 
   if(!$('#shout').children.length){ shOut('Haba Shell: control Firebase Hosting from your browser.','ok'); shOut('Type help for commands. Start with: login','dim'); }
   $('#sho').classList.add('on'); setTimeout(()=>$('#shin').focus(),50); }
 const closeShell=()=>$('#sho').classList.remove('on');
+
+/* ---------- Haba AI in the shell (Pro): the AI proposes commands, you tap Run, they are typed into Haba Shell ---------- */
+const shSleep=ms=>new Promise(r=>setTimeout(r,ms)), SH_RISKY=/^(rm|mv|deploy|rollback|rules)\b/i;
+function shellCtx(){
+  if(!isPro()) return 'Haba Shell (terminal): this is a Haba Code Pro feature and is not available on this account. If the user asks you to run or type terminal commands, say in one short sentence that terminal access needs Pro, then give the steps they can do by hand. Never output <shell> tags.';
+  const out=[...$('#shout').children].slice(-40).map(d=>(d.classList.contains('cmd')?(d.dataset.p||'~ ')+'$ ':'')+d.textContent).join('\n');
+  return `Haba Shell (terminal): you can type commands into the user's Haba Shell. When the user wants something done in the terminal (deploy, init, rules, creating, moving or deleting files, listing, checking releases), put the commands inside <shell>...</shell>, one command per line, no $ prefix and nothing else inside the tags. The user reviews them and taps Run, then they are typed into the terminal for them. Only use commands from this list, they are the only ones the shell understands:\n${HELP}\nShell state: folder /${shCwd()}; ${SH.tok&&Date.now()<SH.exp?'logged in':'logged out (the user must run login before deploy, sites, releases, rollback or rules)'}; site ${shSite()||'not chosen'}.${out?'\nRecent terminal output:\n'+out:''}`;
+}
+async function runAiShell(cmds){
+  if(!uid||!auth.currentUser) return {ok:false};
+  openShell(); await shSleep(260);
+  const i=$('#shin'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches; let ok=true; SH.run=true;
+  try{ for(const c of cmds){
+    i.value=''; const step=calm?0:Math.max(4,Math.min(16,700/c.length));
+    for(const ch of c){ i.value+=ch; if(step) await shSleep(step); }
+    await shSleep(calm?0:180); i.value='';
+    SH.hist.push(c); SH.hi=SH.hist.length; shOut(c,'cmd').dataset.p=shPs();
+    const n=$('#shout').children.length; await shRun(c); shPrompt();
+    if([...$('#shout').children].slice(n).some(d=>d.classList.contains('bad'))){ ok=false; break; }
+  } }finally{ SH.run=false; i.focus(); }
+  return {ok};
+}
+function shellCard(cmds){
+  const pro=isPro(), wrap=addMsg('a',''); wrap.style.cssText='display:flex;flex-direction:column;gap:6px;white-space:normal';
+  const card=document.createElement('div'); card.className='tcard';
+  card.innerHTML=`<div class="tc-h">${IC('terminal','sm')}<span>Haba Shell</span>${pro?'':'<em class="tc-pro">Pro</em>'}</div><pre class="tc-c">${cmds.map(c=>`<span>${esc(c)}</span>`).join('')}</pre><div class="tc-f"><button class="tc-run" type="button">${pro?'Run in Shell':'Unlock with Pro'}</button><span class="tc-s" role="status"></span></div>`;
+  const btn=card.querySelector('.tc-run'), st=card.querySelector('.tc-s');
+  btn.onclick=async()=>{
+    if(!isPro()) return showPay();
+    if(SH.run){ st.textContent='Shell is busy'; return; }
+    if(cmds.some(c=>SH_RISKY.test(c))){ const yes=await uiConfirm({title:'Run these in Haba Shell?',msg:cmds.map(c=>'$ '+c).join('   '),ok:'Run',icon:'terminal',tone:'bad',danger:cmds.some(c=>/^(rm|rollback)\b/i.test(c))}); if(!yes) return; }
+    btn.disabled=true; btn.classList.add('run'); btn.textContent='Running'; st.textContent='';
+    const r=await runAiShell(cmds);
+    btn.classList.remove('run'); btn.disabled=false; btn.textContent='Run again'; st.textContent=r.ok?'Done':'Stopped: a command failed';
+  };
+  wrap.appendChild(card);
+}
+
 $('#shbtn').onclick=openShell; $('#shx').onclick=closeShell; $('#shcs').onclick=()=>SHC.cloudshell();
 $('#sho').onclick=e=>{ if(e.target===e.currentTarget) closeShell(); };
 $('#sho').onkeydown=e=>{ if(e.key==='Escape') closeShell(); };
